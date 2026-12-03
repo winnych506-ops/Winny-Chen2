@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 日本東北・關東冬季9日遊 | 旅遊互動手冊</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070E1A',
+                            900: '#0B132B',
+                            800: '#1C2541',
+                            700: '#2A3B63',
+                        },
+                        snow: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                        },
+                        wood: {
+                            100: '#F5EFE6',
+                            300: '#D5C3AA',
+                            600: '#8C6239',
+                            800: '#4A3525',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂捲軸與隱藏橫向捲軸 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* 飄雪動畫背景效果 */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.4);
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(420px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* 日式和紙微紋理背景 */
+        .washi-bg {
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#CBD5E1 0.65px, transparent 0.65px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="washi-bg text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-navy-900">
+
+    <!-- 複製成功提示 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-navy-900/95 text-white px-5 py-3 rounded-full shadow-2xl border border-amber-400/40 flex items-center gap-2.5 text-sm font-medium transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-msg">已複製地址到剪貼簿！</span>
+    </div>
+
+    <!-- 1. 頂部視覺標題 (Hero Section) -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white pt-10 pb-14 px-4 sm:px-6 lg:px-8 shadow-xl">
+        <!-- 飄雪容器 -->
+        <div id="snow-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+        
+        <!-- 裝飾光暈 -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-sky-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto">
+            <!-- 頂部小標 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-amber-300 text-xs sm:text-sm font-medium tracking-wider">
+                    <i class="fa-regular fa-snowflake animate-spin" style="animation-duration: 8s;"></i>
+                    WINTER IN JAPAN • 冬季限定之旅
+                </span>
+                <span class="text-xs sm:text-sm text-slate-300 font-medium bg-navy-950/60 px-3 py-1 rounded-lg border border-white/10">
+                    <i class="fa-regular fa-calendar-check text-amber-400 mr-1.5"></i>1月16日 — 1月24日（共 9 天 8 夜）
+                </span>
+            </div>
+
+            <!-- 主標題 -->
+            <h1 class="font-serif text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-3">
+                日本東北・關東<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200">雪見溫泉</span>冬日紀行
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-7">
+                從仙台牛舌與藏王樹冰點燈的夢幻雪原，到日光古剎靜謐雪景、富士山河口湖冬花火，最後在東京迪士尼海洋劃下璀璨句點。
+            </p>
+
+            <!-- 行程亮點標籤 -->
+            <div class="flex flex-wrap gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-icicles text-amber-400"></i> 藏王樹冰點燈 & 雪怪車
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-torii-gate text-sky-300"></i> 日光世界遺產雪景
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-mountain text-indigo-300"></i> 富士山河口湖冬花火
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-wand-magic-sparkles text-rose-300"></i> 東京迪士尼海洋
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 快速導覽列 / 日期切換器 (Sticky Navigation) -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6">
+            <div id="nav-tabs" class="flex items-center gap-1.5 sm:gap-2 py-2.5 overflow-x-auto no-scrollbar">
+                <button onclick="filterView('all')" data-tab="all" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-navy-900 text-white shadow-sm">
+                    <i class="fa-solid fa-layer-group mr-1"></i>全部總覽
+                </button>
+                <button onclick="filterView('day-1')" data-tab="day-1" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 1 <span class="text-[11px] opacity-75">1/16</span>
+                </button>
+                <button onclick="filterView('day-2')" data-tab="day-2" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 2 <span class="text-[11px] opacity-75">1/17</span>
+                </button>
+                <button onclick="filterView('day-3')" data-tab="day-3" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 3 <span class="text-[11px] opacity-75">1/18</span>
+                </button>
+                <button onclick="filterView('day-4')" data-tab="day-4" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 4 <span class="text-[11px] opacity-75">1/19</span>
+                </button>
+                <button onclick="filterView('day-5')" data-tab="day-5" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 5 <span class="text-[11px] opacity-75">1/20</span>
+                </button>
+                <button onclick="filterView('day-6')" data-tab="day-6" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 6 <span class="text-[11px] opacity-75">1/21</span>
+                </button>
+                <button onclick="filterView('day-7')" data-tab="day-7" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 7 <span class="text-[11px] opacity-75">1/22</span>
+                </button>
+                <button onclick="filterView('day-8')" data-tab="day-8" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 8 <span class="text-[11px] opacity-75">1/23</span>
+                </button>
+                <button onclick="filterView('day-9')" data-tab="day-9" class="tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    Day 9 <span class="text-[11px] opacity-75">1/24</span>
+                </button>
+                <button onclick="filterView('info')" data-tab="info" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+                    <i class="fa-solid fa-suitcase-rolling mr-1"></i>住宿 & 清單
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- 路線總覽提示條 (僅在全部總覽顯示) -->
+        <div id="route-banner" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-route text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-navy-900">9日縱貫路線總覽</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">桃園 ✈️ 東京 🚄 仙台 🚌 藏王溫泉 🚄 日光 🚐 富士山河口湖 🚐 舞濱迪士尼 ✈️ 桃園</p>
+                </div>
+            </div>
+            <button onclick="filterView('info')" class="text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-200 transition-colors shrink-0 self-end sm:self-center">
+                查看飯店 & 行前清單 <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+
+        <!-- 3. 每日行程卡片區 (Daily Itinerary Cards) -->
+        <div id="itinerary-container" class="space-y-7">
+
+            <!-- ==================== DAY 1 (1/16) ==================== -->
+            <article id="day-1" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <!-- 卡片標題列 -->
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 1</span>
+                        <div>
+                            <h3 class="font-serif font-bold text-lg sm:text-xl">1月16日（週五）｜啟程飛往東京・新幹線直奔仙台</h3>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-location-dot mr-1"></i>東京 → 宮城縣仙台
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <!-- 航班與早上 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-sky-50/70 border border-sky-200/80 rounded-xl p-4">
+                            <div class="flex items-center gap-2 text-sky-900 font-bold text-sm mb-2">
+                                <span class="w-6 h-6 rounded-lg bg-sky-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-plane-departure"></i></span>
+                                去程航班與機場交通
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="font-bold text-sky-800 shrink-0">06:49 - 07:36</span>
+                                    <span>搭乘高鐵至桃園站，轉乘機場捷運（約 30 分鐘）抵達桃園機場。</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="font-bold text-sky-800 shrink-0">10:10 - 14:20</span>
+                                    <span>搭乘星宇航空 <strong class="text-navy-900 bg-white px-1.5 py-0.5 rounded border border-sky-200">JX802</strong> 桃園機場出發 → 抵達東京（成田機場）。</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+                            <div class="flex items-center gap-2 text-navy-900 font-bold text-sm mb-2">
+                                <span class="w-6 h-6 rounded-lg bg-navy-800 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-train-subway"></i></span>
+                                下午交通・東北新幹線
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                抵達東京辦理入境後，前往轉乘<strong class="text-navy-900">東北新幹線</strong>一路向北前往仙台，感受日本東北的冬日氣息。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 晚上 -->
+                    <div class="border-l-4 border-amber-500 pl-4 py-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md">晚上行程</span>
+                        <h4 class="font-bold text-base text-navy-900 mt-1.5 flex items-center gap-2">
+                            <i class="fa-solid fa-utensils text-amber-600"></i> 仙台必吃名物：炭烤厚切牛舌料理
+                        </h4>
+                        <p class="text-sm text-slate-600 mt-1">抵達仙台後辦理入住，晚餐大啖仙台招牌厚切牛舌定食（推薦善治郎、利久或司牛舌）。</p>
+                    </div>
+
+                    <!-- 住宿資訊卡 -->
+                    <div class="bg-wood-100/80 border border-wood-300/70 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold bg-wood-800 text-white px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-bed mr-1"></i>住宿</span>
+                                <h5 class="font-bold text-navy-900 text-base">Onyado Nono Sendai Hot Springs（御宿野乃仙台天然溫泉）</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                <span>2 Chome-2-6 Honcho, Aoba Ward, Sendai, Miyagi 980-0014 日本</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg border border-amber-300">
+                                    🍜 免費夜鳴拉麵：21:30 - 23:00 供應（需排隊）
+                                </span>
+                                <span class="text-xs font-medium bg-rose-100 text-rose-800 px-2.5 py-1 rounded-lg border border-rose-200">
+                                    ⚠️ 無訂購早餐
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <button onclick="copyText('2 Chome-2-6 Honcho, Aoba Ward, Sendai, Miyagi 980-0014')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-copy"></i> 複製地址
+                            </button>
+                            <a href="https://maps.google.com/?q=Onyado+Nono+Sendai+Hot+Springs" target="_blank" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i> Google 地圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== DAY 2 (1/17) ==================== -->
+            <article id="day-2" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 2</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl">1月17日（週六）｜前往藏王溫泉・滑雪與夜間樹冰點燈</h3>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-snowflake mr-1"></i>山形縣藏王溫泉
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <!-- 早上 & 下午 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">早上</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">前往仙台站搭巴士至藏王溫泉</h4>
+                            <p class="text-sm text-slate-600 mt-1">退房後前往仙台站巴士乘車處，搭乘直達高速巴士前往銀白世界的藏王溫泉區，先至旅館寄放行李。</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md">下午 13:30 - 16:00</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">⛷️ 藏王溫泉滑雪場暢滑</h4>
+                            <p class="text-sm text-slate-600 mt-1">租借雪具與裝備，體驗日本頂級粉雪與廣闊雪道（請預留時間下山回旅館準備晚餐）。</p>
+                        </div>
+                    </div>
+
+                    <!-- 晚上重頭戲：樹冰點燈詳細時間軸 -->
+                    <div class="bg-gradient-to-br from-navy-950 to-navy-900 text-white rounded-2xl p-5 border border-amber-400/30 shadow-inner">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-400 text-navy-950 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-star"></i> 晚上重頭戲・藏王樹冰點燈 & 雪怪車巡遊
+                            </span>
+                            <span class="text-xs text-amber-200">18:00 旅館晚餐 ｜ 19:00 山頂點燈</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 mb-4">
+                            搭乘藏王纜車欣賞夜間打燈的「樹氷ライトアップ」，並可體驗雪怪車巡遊。因夜間排隊人潮眾多，建議參考以下精準時間軸：
+                        </p>
+                        
+                        <!-- 時間軸 -->
+                        <div class="relative border-l-2 border-amber-400/60 ml-3 space-y-3 text-xs sm:text-sm">
+                            <div class="relative pl-5">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-navy-900"></span>
+                                <strong class="text-amber-300">15:00（務必提早 3 小時出發）</strong>：從藏王溫泉旅館或車站出發前往纜車站（即使住在山麓站附近也建議提早，車程約 10 分鐘至車站）。
+                            </div>
+                            <div class="relative pl-5">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-navy-900"></span>
+                                <strong class="text-amber-300">17:30 抵達排隊</strong>：抵達「藏王山麓站」大廳排隊購票，現場設有指引人員；站內設有飲料販賣機，亦可搭接駁巴士（車程約 5 分鐘）。
+                            </div>
+                            <div class="relative pl-5">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-navy-900"></span>
+                                <strong class="text-amber-300">17:40 - 18:10 購票與準備</strong>：購票時會領取編號小卡，請掃描 QR Code 確認目前叫號進度，並備妥保暖衣物與手套（山頂氣溫極低）。
+                            </div>
+                            <div class="relative pl-5">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-navy-900"></span>
+                                <strong class="text-amber-300">18:15 - 18:45 搭纜車上山</strong>：依序排隊搭纜車上山至地藏山頂站（全程約 30 分鐘，需在樹冰高原站轉乘一次）。
+                            </div>
+                            <div class="relative pl-5">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-navy-900"></span>
+                                <strong class="text-amber-300">19:00 樹冰點燈 & 雪怪車巡遊</strong>：欣賞七彩燈光映照下的壯觀雪怪群，若參加雪怪車（ナイトクルーザー）請於指定集合點報到。
+                            </div>
+                            <div class="relative pl-5">
+                                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-amber-400 ring-4 ring-navy-900"></span>
+                                <strong class="text-amber-300">19:45 - 20:15 搭纜車下山</strong>：依序排隊搭纜車返回山麓站，回旅館泡湯暖身。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 住宿資訊卡 -->
+                    <div class="bg-wood-100/80 border border-wood-300/70 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold bg-wood-800 text-white px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-hot-tub-person mr-1"></i>溫泉住宿</span>
+                                <h5 class="font-bold text-navy-900 text-base">藏王有馬屋（Zao Onsen Arimaya）</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                <span>山形縣上山市藏王溫泉 941</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg border border-emerald-300">
+                                    ✅ 已訂早晚餐（一泊二食）
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <button onclick="copyText('山形県上山市蔵王温泉941')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-copy"></i> 複製地址
+                            </button>
+                            <a href="https://maps.google.com/?q=山形県上山市蔵王温泉941" target="_blank" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i> Google 地圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== DAY 3 (1/18) ==================== -->
+            <article id="day-3" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 3</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl">1月18日（週日）｜藏王滑雪場全日暢滑・溫泉療癒</h3>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-person-skiing mr-1"></i>山形縣藏王溫泉
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-sky-50/70 border border-sky-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-md">早上 08:30 - 12:00</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">☀️ 上午滑雪時光</h4>
+                            <p class="text-sm text-slate-600 mt-1">享用旅館豐盛早餐後，趁著早晨雪況最佳時段前往藏王滑雪場盡情滑雪，天氣晴朗時還能遠眺白天壯麗的樹冰原。</p>
+                        </div>
+                        <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-md">下午 13:00 - 16:00</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">🏔️ 下午雪道挑戰</h4>
+                            <p class="text-sm text-slate-600 mt-1">雪場餐廳午餐休息後，繼續挑戰不同難度雪道；16:00 歸還雪具並結束今日滑雪行程。</p>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">晚上</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">♨️ 藏王硫磺泉 & 晚餐</h4>
+                            <p class="text-sm text-slate-600 mt-1">浸泡著名的強酸性乳白色天然硫磺泉舒緩肌肉疲勞，在旅館享用日式會席晚餐，亦可漫步溫泉街。</p>
+                        </div>
+                    </div>
+
+                    <!-- 住宿資訊卡 -->
+                    <div class="bg-wood-100/80 border border-wood-300/70 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold bg-wood-800 text-white px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-hot-tub-person mr-1"></i>續住溫泉旅館</span>
+                                <h5 class="font-bold text-navy-900 text-base">藏王有馬屋（Zao Onsen Arimaya）</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                <span>山形縣上山市藏王溫泉 941</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg border border-emerald-300">
+                                    ✅ 已訂早晚餐
+                                </span>
+                                <span class="text-xs font-medium bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg border border-sky-300">
+                                    🧳 續住無需更換房間
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <button onclick="copyText('山形県上山市蔵王温泉941')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-copy"></i> 複製地址
+                            </button>
+                            <a href="https://maps.google.com/?q=山形県上山市蔵王温泉941" target="_blank" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i> Google 地圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== DAY 4 (1/19) ==================== -->
+            <article id="day-4" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 4</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl">1月19日（週一）｜晨間滑雪・長途鐵道移動前往日光</h3>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-train mr-1"></i>藏王溫泉 → 栃木縣日光
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">早上 08:30 - 12:00</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">藏王滑雪場（或視交通時間調整）</h4>
+                            <p class="text-sm text-slate-600 mt-1">把握最後半天藏王雪景（⚠️ 請注意下方長途轉乘時間提醒，若需準時抵達日光，建議評估早上出發時間）。</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md">下午 & 晚上</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">搭巴士與新幹線前往日光（約 17:00 抵達）</h4>
+                            <p class="text-sm text-slate-600 mt-1">經由山形站、宇都宮站轉乘前往 JR 日光站，抵達後前往日光旅館辦理入住與享用晚餐。</p>
+                        </div>
+                    </div>
+
+                    <!-- 重要交通提醒框 -->
+                    <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 space-y-2">
+                        <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                            長途轉乘交通與時間提醒（總車程約 4 小時 45 分鐘）
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            從藏王溫泉前往日光車程較長（視轉乘等待時間而定），若希望在 <strong>17:00 左右抵達日光站</strong>（趕上旅館晚餐與接駁），建議最晚於<strong>中午或早上 08:00 左右</strong>從旅館出發：
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-navy-900 bg-white/80 p-3 rounded-lg border border-amber-200">
+                            <span class="px-2.5 py-1 bg-slate-100 rounded-md">1. 藏王溫泉巴士 → 山形站</span>
+                            <i class="fa-solid fa-arrow-right text-amber-600"></i>
+                            <span class="px-2.5 py-1 bg-slate-100 rounded-md">2. 山形/東北新幹線 → 宇都宮站</span>
+                            <i class="fa-solid fa-arrow-right text-amber-600"></i>
+                            <span class="px-2.5 py-1 bg-slate-100 rounded-md">3. JR 日光線 → 日光站（約 40-45 分鐘）</span>
+                        </div>
+                    </div>
+
+                    <!-- 住宿資訊卡 -->
+                    <div class="bg-wood-100/80 border border-wood-300/70 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold bg-wood-800 text-white px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-bed mr-1"></i>住宿</span>
+                                <h5 class="font-bold text-navy-900 text-base">日光旅館（Nikko Ryokan / Hotel）</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                <span>2678-24 Tokorono, Nikko, Tochigi 321-1421 日本</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg border border-emerald-300">
+                                    ✅ 已訂早晚餐
+                                </span>
+                                <span class="text-xs font-medium bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg border border-amber-300">
+                                    💴 入湯稅（溫泉稅）現場另計，約 150 - 300 日圓/人
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <button onclick="copyText('2678-24 Tokorono, Nikko, Tochigi 321-1421')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-copy"></i> 複製地址
+                            </button>
+                            <a href="https://maps.google.com/?q=2678-24+Tokorono,+Nikko,+Tochigi+321-1421" target="_blank" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i> Google 地圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== DAY 5 (1/20) ==================== -->
+            <article id="day-5" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 5</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl">1月20日（週二）｜日光世界遺產・二社一寺雪景巡禮</h3>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-torii-gate mr-1"></i>栃木縣日光市
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-5">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-md">09:00 出發・全日深度文化漫遊</span>
+                            <span class="text-xs text-slate-500">交通方式：搭乘東武巴士（約 10 - 15 分鐘直達表參道）</span>
+                        </div>
+                        <h4 class="font-bold text-navy-900 text-base mb-2">⛩️ 日光東照宮・二社一寺 & 神橋</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            上午 09:00 從旅館出發搭巴士前往世界遺產「二社一寺」區域。冬季白雪覆蓋在朱紅色的「神橋」與金碧輝煌的「日光東照宮」（陽明門、三猿、眠貓）屋簷上，展現出一年中最莊嚴靜謐的絕美風情。
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-navy-900 block mb-0.5">📍 日光神橋</strong>
+                                <span class="text-slate-600">日本三大奇橋之一，朱紅橋身與白雪對比極美。</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-navy-900 block mb-0.5">📍 日光東照宮</strong>
+                                <span class="text-slate-600">德川家康家廟，參道杉木林雪景非常震撼。</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-navy-900 block mb-0.5">📍 輪王寺 & 二荒山神社</strong>
+                                <span class="text-slate-600">祈求良緣與開運，品嚐日光名物湯波（豆皮）料理。</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 住宿資訊卡 -->
+                    <div class="bg-wood-100/80 border border-wood-300/70 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold bg-wood-800 text-white px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-bed mr-1"></i>續住</span>
+                                <h5 class="font-bold text-navy-900 text-base">日光旅館（Nikko Ryokan / Hotel）</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                <span>2678-24 Tokorono, Nikko, Tochigi 321-1421 日本</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg border border-emerald-300">
+                                    ✅ 已訂早晚餐
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <button onclick="copyText('2678-24 Tokorono, Nikko, Tochigi 321-1421')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-copy"></i> 複製地址
+                            </button>
+                            <a href="https://maps.google.com/?q=2678-24+Tokorono,+Nikko,+Tochigi+321-1421" target="_blank" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i> Google 地圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== DAY 6 (1/21) ==================== -->
+            <article id="day-6" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 6</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl">1月21日（週三）｜包車直奔富士山河口湖・冰穴與冬花火</h3>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-mountain mr-1"></i>日光 → 山梨縣河口湖
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-sky-50/70 border border-sky-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-md">早上</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">🚐 專車包車前往河口湖</h4>
+                            <p class="text-sm text-slate-600 mt-1">早上從日光旅館包車出發（車程約 <strong>3 小時 40 分鐘</strong>），免去攜帶大件行李轉車之苦，直達富士山河口湖 La Vista 飯店。</p>
+                        </div>
+
+                        <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-md">下午</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">❄️ 冰穴奇景 & 富士絕景</h4>
+                            <p class="text-sm text-slate-600 mt-1">探訪<strong>鳴澤冰穴、富岳風穴、西湖療癒之里根場</strong>（或大石公園遠眺逆富士）。<br><span class="text-xs text-rose-700 font-medium">⚠️ 洞穴與戶外冬季低溫濕滑，務必注意保暖與防滑。</span></p>
+                        </div>
+
+                        <div class="bg-amber-50/80 border border-amber-300 rounded-xl p-4">
+                            <span class="text-xs font-bold text-amber-900 bg-amber-200 px-2.5 py-0.5 rounded-md">晚上 20:00</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">🎆 河口湖冬季煙火大會</h4>
+                            <p class="text-sm text-slate-600 mt-1">晚餐後欣賞冬季限定的<strong>河口湖冬花火（20:00 準時施放，約 20 分鐘）</strong>，清澈冬夜裡的煙火與富士山相輝映，浪漫至極！</p>
+                        </div>
+                    </div>
+
+                    <!-- 住宿資訊卡 -->
+                    <div class="bg-wood-100/80 border border-wood-300/70 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold bg-wood-800 text-white px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-hotel mr-1"></i>景觀度假飯店</span>
+                                <h5 class="font-bold text-navy-900 text-base">富士山河口湖 La Vista（La Vista Fujikawaguchiko）</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                <span>2395 Kawaguchi, Fujikawaguchiko, Minamitsuru District, Yamanashi 401-0304 日本</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg border border-emerald-300">
+                                    ✅ 已訂早晚餐（享富士山美景與溫泉）
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <button onclick="copyText('2395 Kawaguchi, Fujikawaguchiko, Minamitsuru District, Yamanashi 401-0304')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-copy"></i> 複製地址
+                            </button>
+                            <a href="https://maps.google.com/?q=La+Vista+Fujikawaguchiko" target="_blank" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i> Google 地圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== DAY 7 (1/22) ==================== -->
+            <article id="day-7" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 7</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl">1月22日（週四）｜富士急樂園刺激體驗 & 富士山經典打卡</h3>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-camera-retro mr-1"></i>山梨縣富士五湖區
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-5">
+                        <span class="text-xs font-bold text-indigo-800 bg-indigo-100 px-2.5 py-1 rounded-md">全日主題探索</span>
+                        <h4 class="font-bold text-navy-900 text-base mt-2.5 mb-2">🎢 富士急樂園（Fuji-Q Highland）＆ 富士山周邊名所</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            可前往世界級尖叫系遊樂園「富士急樂園」（包含湯瑪士樂園與麗莎與卡斯柏小鎮，可免費入園拍照），或安排富士山經典明信片景點巡禮：
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-navy-900 block mb-0.5">⛩️ 新倉山淺間公園</strong>
+                                <span class="text-slate-600">忠靈塔五重塔與富士山同框的日本最具代表性絕景。</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-navy-900 block mb-0.5">💧 忍野八海</strong>
+                                <span class="text-slate-600">富士山融雪湧泉群，池水清澈見底，品嚐草餅與烤魚。</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <strong class="text-navy-900 block mb-0.5">🚡 河口湖天上山公園</strong>
+                                <span class="text-slate-600">搭乘全景纜車俯瞰河口湖全貌，品嚐狸貓糯米糰子。</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 住宿資訊卡 -->
+                    <div class="bg-wood-100/80 border border-wood-300/70 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold bg-wood-800 text-white px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-hotel mr-1"></i>續住</span>
+                                <h5 class="font-bold text-navy-900 text-base">富士山河口湖 La Vista（La Vista Fujikawaguchiko）</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                <span>2395 Kawaguchi, Fujikawaguchiko, Minamitsuru District, Yamanashi 401-0304 日本</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg border border-emerald-300">
+                                    ✅ 已訂早晚餐
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <button onclick="copyText('2395 Kawaguchi, Fujikawaguchiko, Minamitsuru District, Yamanashi 401-0304')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-copy"></i> 複製地址
+                            </button>
+                            <a href="https://maps.google.com/?q=La+Vista+Fujikawaguchiko" target="_blank" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i> Google 地圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== DAY 8 (1/23) ==================== -->
+            <article id="day-8" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 8</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl">1月23日（週五）｜前往舞濱・東京迪士尼海洋星光夜遊</h3>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>河口湖 → 千葉縣舞濱
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <!-- 早上包車與備案 -->
+                    <div class="bg-sky-50/70 border border-sky-200/80 rounded-xl p-4 space-y-3">
+                        <div>
+                            <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-md">早上 11:00 出發</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">🚐 包車直達舞濱東京迪士尼度假區（車程約 2 小時 40 分）</h4>
+                            <p class="text-sm text-slate-700 mt-1">11:00 從河口湖飯店包車出發，預計 13:40 左右抵達舞濱飯店寄放行李，輕鬆準備入園！</p>
+                        </div>
+                        
+                        <!-- 可折疊大眾運輸備案 -->
+                        <details class="bg-white rounded-xl border border-sky-200 p-3 text-xs sm:text-sm">
+                            <summary class="font-bold text-sky-900 cursor-pointer select-none flex items-center justify-between">
+                                <span><i class="fa-solid fa-bus mr-1.5 text-sky-600"></i>點此展開：大眾運輸轉乘備案（若不包車之路線）</span>
+                                <i class="fa-solid fa-chevron-down text-slate-400"></i>
+                            </summary>
+                            <ol class="mt-3 space-y-1.5 text-slate-700 list-decimal list-inside border-t border-slate-100 pt-2.5">
+                                <li><strong>旅館 → 河口湖站</strong>：搭乘飯店接駁車（須提前預約）或計程車（約 5 分鐘）。</li>
+                                <li><strong>高速巴士（河口湖 → 東京站）</strong>：搭乘「新宿－富士五湖線」直達東京站日本橋口（車程約 2 小時）。</li>
+                                <li><strong>JR 電車（東京 → 舞濱）</strong>：步行至東京站轉乘 <strong>JR 京葉線</strong>（或武藏野線）直達「舞濱站」（約 15 分鐘）。</li>
+                                <li><strong>迪士尼度假區線單軌電車</strong>：從「度假區總站」搭乘單軌電車（Disney Resort Line）至「海濱站（Bayside Station）」，下車步行約 3 分鐘（或轉乘免費接駁巴士）即抵達飯店。</li>
+                            </ol>
+                        </details>
+                    </div>
+
+                    <!-- 下午/晚上：迪士尼海洋攻略 -->
+                    <div class="bg-gradient-to-br from-indigo-950 via-navy-900 to-purple-950 text-white rounded-2xl p-5 border border-indigo-400/30">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-rose-500 text-white px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-sparkles"></i> 下午 / 晚上・東京迪士尼海洋（Tokyo DisneySea）
+                            </span>
+                            <span class="text-xs text-indigo-200">星光票 / 傍晚入園攻略</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 mb-3">
+                            建議下載 <strong>Tokyo Disney Resort 官方 App</strong> 綁定門票、抽 Standby Pass 或購買 DPA（迪士尼尊享卡）：
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
+                                <strong class="text-amber-300 block mb-1">🎢 必玩熱門設施推薦</strong>
+                                <ul class="space-y-1 text-slate-200">
+                                    <li>• <strong>翱翔：夢幻奇航</strong>（超人氣沉浸式飛行體驗）</li>
+                                    <li>• <strong>玩具總動員瘋狂遊戲屋</strong>（超好玩射擊遊戲）</li>
+                                    <li>• <strong>驚魂古塔</strong> ＆ <strong>印第安納瓊斯冒險旅程</strong></li>
+                                    <li>• <strong>水上逗趣船</strong>（輕鬆歡樂水上旋轉）</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
+                                <strong class="text-rose-300 block mb-1">🌟 夜間必看大秀 & 煙火</strong>
+                                <ul class="space-y-1 text-slate-200">
+                                    <li>• <strong>堅信！～夢想之海～</strong>：地中海港灣震撼水幕雷射投影秀（建議提前卡位）。</li>
+                                    <li>• <strong>迪士尼炫彩夜空</strong>：閉園前高空煙火秀，為旅程留下最夢幻回憶！</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 住宿資訊卡 -->
+                    <div class="bg-wood-100/80 border border-wood-300/70 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold bg-wood-800 text-white px-2.5 py-0.5 rounded-md"><i class="fa-solid fa-castle mr-1"></i>迪士尼公認飯店</span>
+                                <h5 class="font-bold text-navy-900 text-base">Maihama Grand Hotel Tokyo Bay（東京灣舞濱第一度假飯店 / 大飯店）</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-map-pin text-rose-500"></i>
+                                <span>1-7 Maihama, Urayasu, Chiba 279-0031 日本</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="text-xs font-medium bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg border border-amber-300">
+                                    🍳 僅訂早餐（晚餐是否包含不確定，建議於迪士尼園區或舞濱享用）
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col gap-2 shrink-0">
+                            <button onclick="copyText('1-7 Maihama, Urayasu, Chiba 279-0031')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-copy"></i> 複製地址
+                            </button>
+                            <a href="https://maps.google.com/?q=1-7+Maihama,+Urayasu,+Chiba+279-0031" target="_blank" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i> Google 地圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== DAY 9 (1/24) ==================== -->
+            <article id="day-9" class="day-card bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-all hover:shadow-md">
+                <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-lg bg-amber-400 text-navy-950 font-black text-sm tracking-wide">DAY 9</span>
+                        <h3 class="font-serif font-bold text-lg sm:text-xl">1月24日（週六）｜伊克斯皮兒莉最後採買・搭機返台</h3>
+                    </div>
+                    <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-amber-200 border border-white/15">
+                        <i class="fa-solid fa-plane-arrival mr-1"></i>舞濱 → 成田機場 → 桃園
+                    </span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">早上</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">🛍️ 伊克斯皮兒莉（Ikspiari）購物</h4>
+                            <p class="text-sm text-slate-600 mt-1">退房後前往舞濱站旁的歐風購物商城 <strong>Ikspiari</strong> 最後補貨：日本最大級 <strong>Disney Store</strong>、<strong>吉卜力橡子共和國</strong>、藥妝店及各式伴手禮名店（備有大型置物櫃可寄放行李）。</p>
+                        </div>
+
+                        <div class="bg-sky-50/70 border border-sky-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-md">下午 15:30 起飛</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">✈️ 前往成田機場・搭機返台</h4>
+                            <p class="text-sm text-slate-600 mt-1">建議最晚 <strong>12:30 左右</strong>從舞濱出發前往成田機場（利木津巴士或電車約 60-75 分鐘），辦理退稅、登機與免稅店採買，搭乘 <strong>15:30 航班</strong>返回台灣。</p>
+                        </div>
+
+                        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4">
+                            <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md">晚上</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">🏠 平安抵達台灣溫暖的家</h4>
+                            <p class="text-sm text-slate-600 mt-1">滿載著日本東北雪景、溫泉療癒與迪士尼的快樂回憶，順利抵達桃園機場返回溫暖的家！</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- 4. 實用資訊總整理區塊 (住宿一覽表 + 互動行前確認清單) -->
+        <section id="info-section" class="pt-4 space-y-8">
+            
+            <!-- 住宿總整理一覽表 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+                    <h2 class="font-serif font-bold text-lg sm:text-xl flex items-center gap-2">
+                        <i class="fa-solid fa-hotel text-amber-400"></i> 全程 8 晚住宿與餐食一覽表
+                    </h2>
+                    <span class="text-xs text-slate-300">點擊地址可一鍵複製</span>
+                </div>
+                <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 飯店 1 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold text-navy-900 bg-amber-200/80 px-2.5 py-0.5 rounded-md">1/16（1 晚）｜仙台</span>
+                                <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">無訂早餐</span>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-base">Onyado Nono Sendai Hot Springs</h3>
+                            <p class="text-xs text-slate-600 mt-1">2 Chome-2-6 Honcho, Aoba Ward, Sendai, Miyagi 980-0014</p>
+                            <p class="text-xs text-amber-800 mt-1.5 font-medium">🍜 免費夜鳴拉麵 21:30-23:00（需排隊）</p>
+                        </div>
+                        <button onclick="copyText('2 Chome-2-6 Honcho, Aoba Ward, Sendai, Miyagi 980-0014')" class="w-full py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>複製飯店地址
+                        </button>
+                    </div>
+
+                    <!-- 飯店 2 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold text-navy-900 bg-amber-200/80 px-2.5 py-0.5 rounded-md">1/17 - 1/18（2 晚）｜藏王溫泉</span>
+                                <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">✅ 已訂早晚餐</span>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-base">藏王有馬屋（Zao Onsen Arimaya）</h3>
+                            <p class="text-xs text-slate-600 mt-1">山形縣上山市藏王溫泉 941</p>
+                            <p class="text-xs text-sky-800 mt-1.5 font-medium">🧳 兩晚續住無需更換房間</p>
+                        </div>
+                        <button onclick="copyText('山形県上山市蔵王温泉941')" class="w-full py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>複製飯店地址
+                        </button>
+                    </div>
+
+                    <!-- 飯店 3 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold text-navy-900 bg-amber-200/80 px-2.5 py-0.5 rounded-md">1/19 - 1/20（2 晚）｜日光</span>
+                                <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">✅ 已訂早晚餐</span>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-base">日光旅館（Nikko Ryokan）</h3>
+                            <p class="text-xs text-slate-600 mt-1">2678-24 Tokorono, Nikko, Tochigi 321-1421</p>
+                            <p class="text-xs text-amber-800 mt-1.5 font-medium">💴 溫泉稅現場另計（約 150 - 300 日圓）</p>
+                        </div>
+                        <button onclick="copyText('2678-24 Tokorono, Nikko, Tochigi 321-1421')" class="w-full py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>複製飯店地址
+                        </button>
+                    </div>
+
+                    <!-- 飯店 4 -->
+                    <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold text-navy-900 bg-amber-200/80 px-2.5 py-0.5 rounded-md">1/21 - 1/22（2 晚）｜河口湖</span>
+                                <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">✅ 已訂早晚餐</span>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-base">富士山河口湖 La Vista</h3>
+                            <p class="text-xs text-slate-600 mt-1">2395 Kawaguchi, Fujikawaguchiko, Yamanashi 401-0304</p>
+                            <p class="text-xs text-indigo-800 mt-1.5 font-medium">🗻 享富士山景觀與溫泉設施</p>
+                        </div>
+                        <button onclick="copyText('2395 Kawaguchi, Fujikawaguchiko, Minamitsuru District, Yamanashi 401-0304')" class="w-full py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>複製飯店地址
+                        </button>
+                    </div>
+
+                    <!-- 飯店 5 -->
+                    <div class="md:col-span-2 border border-slate-200 rounded-xl p-4 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="text-xs font-bold text-navy-900 bg-amber-200/80 px-2.5 py-0.5 rounded-md">1/23（1 晚）｜舞濱迪士尼</span>
+                                <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">🍳 僅訂早餐（晚餐不確定）</span>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-base">Maihama Grand Hotel Tokyo Bay（東京灣舞濱大飯店）</h3>
+                            <p class="text-xs text-slate-600 mt-1">1-7 Maihama, Urayasu, Chiba 279-0031</p>
+                        </div>
+                        <button onclick="copyText('1-7 Maihama, Urayasu, Chiba 279-0031')" class="px-4 py-2.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 shrink-0 transition">
+                            <i class="fa-regular fa-copy mr-1"></i>複製飯店地址
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互動式行前與打包確認清單 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-wood-800 to-navy-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-serif font-bold text-lg sm:text-xl flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check text-amber-400"></i> 冬季雪國・互動式行前確認清單
+                        </h2>
+                        <p class="text-xs text-slate-300 mt-0.5">點擊項目即可打勾（進度會自動儲存在您的瀏覽器中）</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="checklist-progress" class="text-xs font-bold bg-white/15 px-3 py-1.5 rounded-full text-amber-300">
+                            完成度：0 / 12
+                        </span>
+                        <button onclick="resetChecklist()" class="text-xs text-slate-300 hover:text-white underline">重設</button>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 左欄：雪地保暖與裝備 -->
+                    <div class="space-y-2.5">
+                        <h3 class="font-bold text-sm text-navy-900 border-b border-slate-200 pb-1.5 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-mitten text-sky-600"></i> 雪地保暖與滑雪裝備（藏王・日光・冰穴必備）
+                        </h3>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-1" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>防滑冰爪（鞋套）</strong>：日光參道與河口湖冰穴路面易結冰</span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-2" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>防水防風外套 & 雪靴</strong>：藏王山頂夜間點燈氣溫可達 -10°C 以下</span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-3" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>防水觸控手套、毛帽（遮耳）、圍巾</strong></span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-4" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>發熱衣褲（洋蔥式穿法）＆ 厚羊毛襪</strong></span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-5" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>暖暖包（貼式＋手握式）＆ 保濕乳液 / 護唇膏</strong></span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-6" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>墨鏡 / 雪鏡</strong>：雪地陽光反射刺眼保護眼睛</span>
+                        </label>
+                    </div>
+
+                    <!-- 右欄：證件、票券與數位準備 -->
+                    <div class="space-y-2.5">
+                        <h3 class="font-bold text-sm text-navy-900 border-b border-slate-200 pb-1.5 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-ticket text-amber-600"></i> 證件、票券與重點提醒
+                        </h3>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-7" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>護照正本（效期 6 個月以上）＆ Visit Japan Web QR Code</strong></span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-8" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>日圓現金</strong>：備妥溫泉稅（150-300日圓）、巴士與投幣機零錢</span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-9" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>交通票券 & 預約憑證</strong>：高鐵票、JX802機票、新幹線、包車確認單</span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-10" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>Suica / ICOCA 交通卡</strong>（或綁定 Apple Pay / Google Pay）</span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-11" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>Tokyo Disney Resort App</strong>：提前下載並掃描綁定迪士尼海洋門票</span>
+                        </label>
+                        <label class="checklist-item flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" data-id="chk-12" class="w-4 h-4 accent-navy-900 rounded">
+                            <span class="text-sm text-slate-700"><strong>日本網卡 / eSIM ＆ 行動電源</strong>（低溫手機掉電快，需貼身保暖）</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-navy-950 text-slate-400 text-center py-8 px-4 mt-12 border-t border-white/10">
+        <p class="font-serif text-white text-sm sm:text-base mb-1">2026 日本東北・關東冬季 9 日遊專屬旅遊手冊</p>
+        <p class="text-xs text-slate-400">祝旅途平安順心、雪見溫泉暖心愉快 ❄️</p>
+    </footer>
+
+    <!-- 互動腳本 -->
+    <script>
+        // 1. 產生 Hero 區浪漫飄雪效果
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            const flakeCount = 24;
+            for (let i = 0; i < flakeCount; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = i % 3 === 0 ? '❄' : '•';
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        // 2. 導覽列切換篩選功能
+        function filterView(target) {
+            const cards = document.querySelectorAll('.day-card');
+            const infoSection = document.getElementById('info-section');
+            const routeBanner = document.getElementById('route-banner');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            // 更新按鈕樣式
+            tabs.forEach(btn => {
+                const isInfoBtn = btn.dataset.tab === 'info';
+                if (btn.dataset.tab === target) {
+                    btn.className = 'tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-navy-900 text-white shadow-sm';
+                } else if (isInfoBtn) {
+                    btn.className = 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100';
+                } else {
+                    btn.className = 'tab-btn shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+
+            if (target === 'all') {
+                routeBanner.classList.remove('hidden');
+                cards.forEach(c => c.classList.remove('hidden'));
+                infoSection.classList.remove('hidden');
+            } else if (target === 'info') {
+                routeBanner.classList.add('hidden');
+                cards.forEach(c => c.classList.add('hidden'));
+                infoSection.classList.remove('hidden');
+            } else {
+                routeBanner.classList.add('hidden');
+                infoSection.classList.add('hidden');
+                cards.forEach(c => {
+                    if (c.id === target) {
+                        c.classList.remove('hidden');
+                    } else {
+                        c.classList.add('hidden');
+                    }
+                });
+            }
+
+            // 平滑捲動到內容頂部
+            window.scrollTo({ top: document.querySelector('nav').offsetTop, behavior: 'smooth' });
+        }
+
+        // 3. 一鍵複製地址功能（兼容 iFrame 環境）
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製地址：' + text);
+            } catch (err) {
+                showToast('複製失敗，請手動選取複製');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 顯示提示 Toast
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // 4. 互動式行前確認清單（LocalStorage 記憶狀態）
+        function initChecklist() {
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem('jp_winter_checklist_2026') || '{}');
+            } catch (e) {}
+
+            checkboxes.forEach(cb => {
+                const id = cb.dataset.id;
+                if (saved[id]) {
+                    cb.checked = true;
+                    updateItemStyle(cb);
+                }
+                cb.addEventListener('change', () => {
+                    saved[id] = cb.checked;
+                    try {
+                        localStorage.setItem('jp_winter_checklist_2026', JSON.stringify(saved));
+                    } catch (e) {}
+                    updateItemStyle(cb);
+                    updateProgress();
+                });
+            });
+            updateProgress();
+        }
+
+        function updateItemStyle(cb) {
+            const label = cb.closest('.checklist-item');
+            const span = label.querySelector('span');
+            if (cb.checked) {
+                label.classList.add('bg-emerald-50/70', 'border-emerald-300');
+                span.classList.add('line-through', 'text-slate-400');
+            } else {
+                label.classList.remove('bg-emerald-50/70', 'border-emerald-300');
+                span.classList.remove('line-through', 'text-slate-400');
+            }
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const progressEl = document.getElementById('checklist-progress');
+            if (progressEl) {
+                progressEl.textContent = `完成度：${checkedCount} / ${checkboxes.length}`;
+            }
+        }
+
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+                updateItemStyle(cb);
+            });
+            try {
+                localStorage.removeItem('jp_winter_checklist_2026');
+            } catch (e) {}
+            updateProgress();
+            showToast('已重設行前確認清單');
+        }
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            initChecklist();
+        });
+    </script>
+</body>
+</html>
